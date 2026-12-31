@@ -508,35 +508,6 @@ databricks bundle run -t dev spotify_gold
 
 ---
 
-## ✅ Rebuild Checklist
-
-- [ ] Resource group, storage account and three containers
-- [ ] Data Factory connected to Git
-- [ ] Azure SQL DB with five tables
-- [ ] `cdc.json` and `empty.json` in five `_cdc` folders
-- [ ] Linked services and dynamic datasets
-- [ ] `Incremental_Ingestion` pipeline tested twice (second run should copy nothing)
-- [ ] Logic App alert tested with a forced failure
-- [ ] Access Connector, metastore, credential, external locations
-- [ ] Silver Auto Loader notebooks
-- [ ] Gold pipeline with SCD Type 2
-- [ ] Bundle validated and deployed
-
----
-
-## 🩺 Troubleshooting Guide
-
-| Symptom | Check |
-|---|---|
-| Lookup fails | `cdc.json` exists in the `<table>_cdc` folder |
-| Empty files pile up in Bronze | Delete activity points to the same folder as the Copy sink |
-| CDC value never changes | Script activity name matches `max_cdc` exactly |
-| `403` from storage | Role assignment on the Access Connector |
-| Stream reprocesses nothing | Expected if no new files; checkpoints remember processed ones |
-| Gold stream fails after a Silver rewrite | Streaming sources expect appends; run a full refresh |
-
----
-
 ## 🎓 What I Learned
 
 ### 🏗️ Architecture
@@ -601,17 +572,6 @@ The Copy activity still writes a header-only file, which adds clutter to Bronze.
 
 It marks the current version of a record in an SCD Type 2 table.
 </details>
-
----
-
-## 🔭 Roadmap
-
-- [ ] Capture the upper CDC limit **before** copying, so rows arriving mid-run are not skipped
-- [ ] Use `rowsCopied` for the new-data check
-- [ ] Schedule with an ADF trigger
-- [ ] Add data quality expectations in the Gold pipeline
-- [ ] Add automated deployment with GitHub Actions
-- [ ] Publish a Power BI dashboard
 
 ---
 
