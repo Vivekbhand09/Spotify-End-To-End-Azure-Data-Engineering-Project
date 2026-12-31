@@ -79,6 +79,8 @@ flowchart LR
 | **Access Connector** | Managed identity for storage access |
 | **GitHub** | Version control |
 
+![Screenshot](databricks/Utils/Snap/resources.png)
+
 ### 🧱 Design principles
 
 - 🥉🥈🥇 **Medallion layering:** each layer has one clear job
@@ -138,6 +140,8 @@ vivstandardisedzone
 
 ## 🗃️ Phase 2: Source Database
 
+![Screenshot](databricks/Utils/Snap/db.png)
+
 Create `DimUser`, `DimTrack`, `DimDate`, `DimArtist` and `FactStream` in `VIVDB`. Each needs its change-tracking column from the table above.
 
 Then seed every `<table>_cdc` folder with two files:
@@ -157,6 +161,10 @@ Then seed every `<table>_cdc` folder with two files:
 ## 💧 Phase 3: Bronze, Incremental Ingestion
 
 ### 🧾 Pipeline: `Incremental_Ingestion`
+
+![Screenshot](databricks/Utils/Snap/adf1.png)
+
+![Screenshot](databricks/Utils/Snap/adf2.png)
 
 **Parameter** `loop_input` (Array):
 
@@ -287,6 +295,8 @@ flowchart LR
 
 **Logic App trigger schema:**
 
+![Screenshot](databricks/Utils/Snap/logic.png)
+
 ```json
 {
   "type": "object",
@@ -299,6 +309,8 @@ flowchart LR
 ```
 
 Then add **Send an email (V2)** and use the three fields in the subject and body. Save the workflow to generate the URL, and paste it into the Web activity.
+
+![Screenshot](databricks/Utils/Snap/gmail.png)
 
 > 🔒 **The URL contains an access signature.** Never commit it to a public repository.
 
@@ -332,9 +344,13 @@ flowchart LR
     U["👤 User or job"] --> UC["🛡️ Privilege check"] --> EL["📍 External location"] --> SC["🔑 Storage credential"] --> AC["🪪 Access Connector"] --> ST[("🗄️ ADLS Gen2")]
 ```
 
+![Screenshot](databricks/Utils/Snap/cluster.png)
+
 ### 🔄 Streaming Bronze to Silver
 
 > 📌 The snippets in this section are **reference patterns** for rebuilding. See the repository notebooks for project-specific business rules.
+
+![Screenshot](databricks/Utils/Snap/job.png)
 
 ```python
 table = "DimArtist"
@@ -394,6 +410,8 @@ Adding a table means adding one dictionary, not rewriting SQL.
 ## 🥇 Phase 7: Gold with Delta Live Tables
 
 Delta Live Tables is now part of **Lakeflow Declarative Pipelines**. The pipeline reads Silver as a stream and keeps history with **SCD Type 2**.
+
+![Screenshot](databricks/Utils/Snap/pipeline.png)
 
 ```python
 import dlt
