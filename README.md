@@ -1,0 +1,2 @@
+# -Spotify-End-To-End-Azure-Data-Engineering-Project
+Architected a metadata-driven Azure lakehouse that moves Spotify streaming data from Azure SQL DB to analytics-ready Gold tables, using Azure Data Factory, ADLS Gen2, Azure Databricks, Auto Loader, Lakeflow (Delta Live Tables) and Unity Catalog, with medallion layering, CDC-based incremental loading, backfilling, SCD Type 2  and failure alerting.
