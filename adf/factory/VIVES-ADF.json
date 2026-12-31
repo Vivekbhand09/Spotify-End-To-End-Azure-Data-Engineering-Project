@@ -1,0 +1,16 @@
+{
+	"name": "VIVES-ADF",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "centralindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "202689d7-30be-4bd7-b9d1-15cfd53dfb4a",
+		"tenantId": "1501968e-6293-4424-b8d9-16fb7762b2cd"
+	}
+}
